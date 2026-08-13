@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Susu's Escape — หนีเที่ยวกับซูซู</title>
+  <meta name="description" content="Susu Escape หนีเที่ยวกับซูซู — พาคุณออกไปเจอธรรมชาติ คาเฟ่ วิวสวย และความสุขระหว่างทาง">
+  <style>
+    :root{
+      --forest:#284b36;
+      --forest-dark:#173325;
+      --sage:#91a88f;
+      --cream:#f5f0e4;
+      --sand:#d8c7a4;
+      --terracotta:#b86f4d;
+      --white:#fffdf7;
+      --text:#26352b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Trebuchet MS","Noto Sans Thai",Arial,sans-serif;
+      color:var(--text);
+      background:var(--cream);
+      line-height:1.7;
+    }
+    a{text-decoration:none;color:inherit}
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:20;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:18px 7%;
+      background:rgba(245,240,228,.86);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(40,75,54,.12);
+    }
+    .brand{font-weight:900;color:var(--forest);letter-spacing:.4px}
+    .brand span{display:block;font-size:12px;font-weight:600;color:var(--terracotta);letter-spacing:1px}
+    .nav-links{display:flex;gap:28px;font-size:14px;font-weight:700}
+    .nav-links a:hover{color:var(--terracotta)}
+    .hero{
+      min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;
+      padding:120px 7% 70px;
+      background:
+        radial-gradient(circle at 80% 20%,rgba(255,255,255,.75),transparent 25%),
+        linear-gradient(180deg,#dce5d5 0%,#f5f0e4 72%);
+    }
+    .hero-inner{max-width:1120px;width:100%;display:grid;grid-template-columns:1fr .9fr;gap:55px;align-items:center}
+    .eyebrow{color:var(--terracotta);font-weight:900;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+    h1{font-size:clamp(48px,7vw,88px);line-height:.98;color:var(--forest);margin:14px 0 22px;letter-spacing:-3px}
+    h1 em{font-style:normal;color:var(--terracotta)}
+    .hero p{font-size:19px;max-width:570px;color:#4e5d51}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{padding:13px 22px;border-radius:999px;font-weight:900;display:inline-flex;align-items:center;gap:8px;transition:.25s}
+    .btn-primary{background:var(--forest);color:white}
+    .btn-primary:hover{transform:translateY(-3px);background:var(--forest-dark)}
+    .btn-soft{border:1px solid var(--forest);color:var(--forest);background:rgba(255,255,255,.35)}
+    .btn-soft:hover{transform:translateY(-3px);background:white}
+    .scene{
+      min-height:440px;position:relative;border-radius:38% 38% 18% 18% / 28% 28% 18% 18%;
+      background:linear-gradient(#a9c4a2 0 34%,#668b69 35% 62%,#d8c7a4 63%);
+      box-shadow:0 28px 70px rgba(36,63,44,.18);overflow:hidden;
+    }
+    .sun{position:absolute;width:95px;height:95px;border-radius:50%;background:#e6bd72;top:55px;right:55px}
+    .mountain,.mountain2{position:absolute;bottom:145px;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:230px solid #58745d;left:10px}
+    .mountain2{left:210px;border-left-width:220px;border-right-width:220px;border-bottom-color:#47644f;bottom:135px}
+    .mountain:after,.mountain2:after{content:"";position:absolute;left:-48px;top:60px;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:62px solid rgba(245,240,228,.8)}
+    .tent{position:absolute;bottom:75px;left:50%;transform:translateX(-50%);width:150px;height:105px;background:#b86f4d;clip-path:polygon(50% 0,100% 100%,0 100%);z-index:3}
+    .tent:after{content:"";position:absolute;left:50%;top:18px;border-left:1px solid #7d4935;height:87px}
+    .tree{position:absolute;bottom:75px;width:25px;height:115px;background:#5a4937;border-radius:10px}
+    .tree:before,.tree:after{content:"";position:absolute;width:100px;height:100px;background:#365a3d;border-radius:55% 45% 60% 40%;left:-38px;top:-62px}
+    .tree:after{width:80px;height:80px;left:8px;top:-92px;background:#47704c}
+    .tree.one{left:55px}.tree.two{right:70px;height:130px}
+    .badge{position:absolute;bottom:25px;right:25px;background:rgba(255,253,247,.88);padding:10px 16px;border-radius:999px;font-size:12px;font-weight:900;color:var(--forest)}
+    section{padding:95px 7%}
+    .wrap{max-width:1120px;margin:auto}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 50px}
+    .section-head h2{font-size:clamp(34px,5vw,54px);color:var(--forest);line-height:1.1;margin:8px 0 14px}
+    .section-head p{color:#617064}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--white);border:1px solid rgba(40,75,54,.1);padding:30px;border-radius:28px;box-shadow:0 12px 35px rgba(40,75,54,.07)}
+    .icon{font-size:35px;margin-bottom:15px}
+    .card h3{color:var(--forest);margin-bottom:8px}
+    .card p{color:#647067;font-size:15px}
+    .quote{background:var(--forest);color:white;text-align:center;position:relative;overflow:hidden}
+    .quote .wrap{max-width:800px}
+    .quote h2{font-size:clamp(30px,5vw,52px);line-height:1.15;margin-bottom:15px}
+    .quote p{color:#dbe5d8}
+    .journey{background:#e6ecdf}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .step{padding:24px;border-top:3px solid var(--terracotta)}
+    .step b{font-size:34px;color:var(--terracotta)}
+    .step h3{color:var(--forest);margin:5px 0}
+    .contact{background:var(--sand);text-align:center}
+    .contact-box{background:var(--white);border-radius:32px;padding:50px 25px;max-width:850px;margin:auto;box-shadow:0 20px 50px rgba(76,65,45,.12)}
+    .contact h2{font-size:clamp(35px,5vw,58px);color:var(--forest);line-height:1.05;margin:10px 0 15px}
+    footer{background:var(--forest-dark);color:#dbe5d8;text-align:center;padding:30px 7%;font-size:13px}
+    footer strong{color:white}
+    @media(max-width:800px){
+      .nav-links{display:none}
+      .hero-inner{grid-template-columns:1fr;gap:35px}
+      .scene{min-height:340px}
+      .cards{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      section{padding:75px 6%}
+    }
+    @media(max-width:500px){
+      h1{letter-spacing:-2px}
+      .steps{grid-template-columns:1fr}
+      .scene{min-height:300px}
+      .nav{padding:15px 6%}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="brand">Susu's Escape<span>หนีเที่ยวกับซูซู</span></a>
+  <div class="nav-links">
+    <a href="#about">เกี่ยวกับเรา</a>
+    <a href="#journey">เส้นทาง</a>
+    <a href="#contact">ติดต่อ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Travel • Nature • Slow Life</div>
+      <h1>หนีความวุ่นวาย<br>ไป <em>เที่ยวกับซูซู</em></h1>
+      <p>ออกไปสูดอากาศดี ๆ เจอวิวสีเขียว ฟังเสียงธรรมชาติ และเก็บเรื่องราวเล็ก ๆ ระหว่างทางไปด้วยกัน</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#journey">🌿 เริ่มออกเดินทาง</a>
+        <a class="btn btn-soft" href="https://www.facebook.com/share/1Grnesmrex/" target="_blank" rel="noopener">💬 Facebook</a>
+      </div>
+    </div>
+
+    <div class="scene" aria-label="ภาพประกอบภูเขา เต็นท์ และธรรมชาติ">
+      <div class="sun"></div>
+      <div class="mountain"></div>
+      <div class="mountain2"></div>
+      <div class="tree one"></div>
+      <div class="tree two"></div>
+      <div class="tent"></div>
+      <div class="badge">🌲 Take a breath, go somewhere.</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why Susu's Escape?</div>
+      <h2>เที่ยวแบบช้า ๆ แต่ความสุขเต็มหัวใจ</h2>
+      <p>เพราะบางครั้งเราไม่ได้ต้องการอะไรเยอะ แค่สถานที่ดี ๆ คนที่อยากไปด้วยกัน และเวลาที่ได้อยู่กับตัวเอง</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">🏕️</div>
+        <h3>Nature Escape</h3>
+        <p>พาไปเจอภูเขา ป่าไม้ น้ำตก และมุมสงบ ๆ ที่ช่วยให้เราได้พักจากความวุ่นวาย</p>
+      </article>
+      <article class="card">
+        <div class="icon">☕</div>
+        <h3>Slow Moments</h3>
+        <p>แวะคาเฟ่เล็ก ๆ ชิมของอร่อย นั่งมองวิว และปล่อยให้วันหนึ่งผ่านไปอย่างไม่ต้องรีบ</p>
+      </article>
+      <article class="card">
+        <div class="icon">📷</div>
+        <h3>Little Memories</h3>
+        <p>เก็บภาพและเรื่องราวระหว่างทาง เพราะความทรงจำดี ๆ มักเกิดขึ้นจากช่วงเวลาธรรมดา</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#d8c7a4">Susu's Travel Mood</div>
+    <h2>“ออกไปข้างนอกบ้าง<br>แล้วจะรู้ว่าโลกกว้างกว่าที่คิด”</h2>
+    <p>ไม่ต้องรอให้พร้อม 100% แค่มีวันว่างหนึ่งวัน ก็ออกไปสร้างเรื่องราวใหม่ ๆ ได้แล้ว</p>
+  </div>
+</section>
+
+<section id="journey" class="journey">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Journey</div>
+      <h2>หนึ่งทริป มีอะไรบ้าง?</h2>
+      <p>คอนเซปต์ง่าย ๆ สำหรับการหนีเที่ยวในแบบของซูซู</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>เลือกปลายทาง</h3><p>ภูเขา ทะเล ป่า หรือเมืองเล็ก ๆ ที่อยากไป</p></div>
+      <div class="step"><b>02</b><h3>ออกเดินทาง</h3><p>เตรียมกระเป๋า เปิดเพลงโปรด แล้วไปกันเลย</p></div>
+      <div class="step"><b>03</b><h3>ใช้เวลากับธรรมชาติ</h3><p>เดินเล่น สูดอากาศ ถ่ายรูป และพักใจ</p></div>
+      <div class="step"><b>04</b><h3>กลับมาพร้อมความสุข</h3><p>เก็บความทรงจำดี ๆ กลับมาเป็นพลังให้วันต่อไป</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="contact-box">
+    <div class="eyebrow">Let's Escape Together</div>
+    <h2>พร้อมหนีเที่ยวกับซูซูหรือยัง?</h2>
+    <p>ติดตามเรื่องราวการเดินทาง ไอเดียทริป และโมเมนต์เล็ก ๆ ได้ทาง Facebook</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn btn-primary" href="https://www.facebook.com/share/1Grnesmrex/" target="_blank" rel="noopener">📘 ไปที่ Facebook ของ Susu's Escape</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Susu's Escape — หนีเที่ยวกับซูซู</strong><br>
+  Travel softly • Live slowly • Keep the memories
+</footer>
+
+</body>
+</html>
